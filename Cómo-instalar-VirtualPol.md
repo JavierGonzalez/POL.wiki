@@ -13,11 +13,16 @@ Requisitos:
 
 Dependencias (ubicadas en "public_html/img/lib/":
 * jQuery (incluido).
+
 * Libreria md5.js (incluido).
+
 * Animal Captcha (incluido).
+
 * TinyMCE (no incluido).
+
 * Etherpad Lite (no incluido).
 
 Otros requisitos:
 * El subdominio "www" apunta a "public_html/". En cambio los subdominios de cada plataforma deben ejecutarse en "public_html/source/".
+
 * Para que funcione el editor Etherpad Lite del sistema de Documentos ha de efectuarse la instalación estandar de Etherpad Lite.
