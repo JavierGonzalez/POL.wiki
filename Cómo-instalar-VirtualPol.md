@@ -1,15 +1,11 @@
 VirtualPol es software libre principalmente por transparencia. También ofrece su código de forma libre y gratuita.
 
-***
-
-***
-
 Requisitos:
-* PHP 5.2 o mayor.
-* MySQL.
-* Apache + Mod Rewrite (o equivalente, solo es una regla).
-* Node.js (para que funcione Etherpad Lite).
-* CRON (3 reglas).
+1. PHP 5.2 o mayor.
+1. MySQL.
+1. Apache + Mod Rewrite (o equivalente, solo es una regla).
+1. Node.js (para que funcione Etherpad Lite).
+1. CRON (3 reglas).
 
 Dependencias (ubicadas en "public_html/img/lib/":
 * jQuery (incluido).
