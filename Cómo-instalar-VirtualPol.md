@@ -1,6 +1,6 @@
 VirtualPol es software libre principalmente por transparencia. También ofrece su código de forma libre y gratuita.
 
-Requisitos:
+## Requisitos:
 
 * PHP 5.2 o mayor.
 
@@ -12,19 +12,22 @@ Requisitos:
 
 * CRON (3 reglas).
 
-Dependencias (ubicadas en "public_html/img/lib/"):
+## Dependencias (ubicadas en "public_html/img/lib/"):
 
-* jQuery (incluido).
+* jQuery + plugin validator.password (incluidos).
 
 * Libreria md5.js (incluido).
 
 * Animal Captcha (incluido).
 
-* TinyMCE (no incluido).
+* tractis identity PHP (incluido).
 
-* Etherpad Lite (no incluido).
+* TinyMCE (NO incluido).
 
-Otros requisitos:
+* Etherpad Lite (NO incluido).
+
+
+## Otros requisitos:
 
 * El subdominio "www" apunta a "public_html/". En cambio los subdominios de cada plataforma deben ejecutarse en "public_html/source/".
 
