@@ -1,5 +1,9 @@
 VirtualPol es software libre principalmente por transparencia. También ofrece su código de forma libre y gratuita.
 
+***
+
+***
+
 Requisitos:
 * PHP 5.2 o mayor.
 * MySQL.
