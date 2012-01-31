@@ -13,4 +13,4 @@ VirtualPol ofrece:
 
 VirtualPol es la primera comunidad de Internet sin administrador. Un paso firme hacia la Democracia Directa.
 
-Entrar a VirtualPol: http://www.virtualpol.com/
+Entrar a VirtualPol: **http://www.virtualpol.com/**
