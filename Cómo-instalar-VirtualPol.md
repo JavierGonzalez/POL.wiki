@@ -32,3 +32,6 @@ VirtualPol es software libre principalmente por transparencia. También ofrece s
 * El subdominio "www" apunta a "public_html/". En cambio los subdominios de cada plataforma deben ejecutarse en "public_html/source/".
 
 * Para que funcione el editor Etherpad Lite del sistema de Documentos ha de efectuarse la instalación estandar de Etherpad Lite.
+
+
+# ESTE DOCUMENTO ESTA SIN TERMINAR.....
