@@ -24,4 +24,4 @@ Y ya está. Esto crea los cargos básicos, activa las elecciones primarias, crea
 
 ## Fatal error: Call to undefined function _() in C:\wamp\www\virtualpol\index.php on line 13
 
-<< Falta por resolver
+En instalaciones normales PHP crea automaticamente una funcion "_()" alias de la funcion "gettext()". Pero en algunas instalaciones esto no se efectua correctamente. Esta funcion está por todo el codigo, sirve para traducir todos los textos. Para evitar errores en este tipo de instalaciones se ha creado un alias en "inc-functions.php" (linea 28 aprox) para resolver este atipico error. Así que no deberia suceder nunca más.
