@@ -1,4 +1,4 @@
-Esta página contiene errores de instalación y su solución:
+Errores de instalación y su solución:
 
 #### Invalid command 'Header', perhaps misspelled or defined by a module not included in the server configuration
 
