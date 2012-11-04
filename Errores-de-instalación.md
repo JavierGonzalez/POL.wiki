@@ -10,9 +10,17 @@ Renombra el archivo "config-pwd-sample.php" a "config-pwd.php" y establece en el
 
 ## Notice: Use of undefined constant PAIS - assumed 'PAIS' in C:\wamp\www\virtualpol\config.php on line 72
 
-Este error viene acompañado de otros similares con otras constantes o variables
+La constante "PAIS" es uno de muchos parámetros de cada plataforma independiente (o paises) que existen dentro del sistema VirtualPol. Este fallo indica que probablemente no hay ninguna configuración de esa plataforma en la tabla "config" de la base de datos.
 
-<< Falta por resolver
+Para crear esta información correctamente se debe seguir los siguientes pasos:
+
+1. Solicitar una plataforma: http://www.DOMINIO/crear-plataforma.php
+
+2. Aprobar/crear esa plataforma aqui: http://www.DOMINIO/crear-plataforma.php?a=admin Boton rojo "Crear".
+
+Y ya está. Esto crea los cargos básicos, activa las elecciones primarias, crea un foro, examenes, un chat, y toda la configuración básica.
+
+<< Falta CONFIRMAR
 
 ## Fatal error: Call to undefined function _() in C:\wamp\www\virtualpol\index.php on line 13
 
