@@ -67,3 +67,4 @@
 #Abrimos el archivo "config-pwd.php" con un editor de texto.
 #Buscamos las líneas: <br><code>$mysql_db = '...';</code><br><code>$mysql_user = '...';</code><br><code>$mysql_pass = '...';</code><br>y substituimos los tres puntos por los valores que se requieran:<br><code>$mysql_db = 'virtualpol';</code><br><code>$mysql_user = 'root';</code><br><code>$mysql_pass = 'aquí va la contraseña que atribuimos al usuario root en el archivo my.ini';</code>
 #Abrimos el explorador y accedemos a la dirección [[https://127.0.0.1/virtualpol/]]
+#Si aparece un aviso de que "El certificado de seguridad del sitio no es de confianza." pulsar en "Continuar de todos modos".
