@@ -1,8 +1,9 @@
-#Instalar wamp server (aparecerá un aviso para descargar Microsoft Visual C++) http://www.wampserver.com/en/ 
+=Configuración del servidor=
+#Instalar wamp server (aparecerá un aviso para descargar Microsoft Visual C++) [[http://www.wampserver.com/en/]]
 #Durante la instalación preguntará qué explorador quieres usar, y después acepta el permiso del firewall.
-#Si al iniciarse el icono de wamp aparece de color naranja seguir esta solución: http://www.viruzblog.com/2012/05/solucion-wampserver-icono-naranja.html
-#Instalar GitHub: https://github.com/ 
-#Entrar en el repositorio de VirtualPOL: https://github.com/JavierGonzalez/VirtualPol 
+#Si al iniciarse el icono de wamp aparece de color naranja seguir esta solución: [[http://www.viruzblog.com/2012/05/solucion-wampserver-icono-naranja.html]]
+#Instalar GitHub: [[https://github.com/]]
+#Entrar en el repositorio de VirtualPOL: [[https://github.com/JavierGonzalez/VirtualPol]]
 #Pulsar en "Clone in Windows" para que se añada este repositorio a la aplicación de GitHub instalada. Si no quieres estar sincronizado con GitHub simplemente pulsa en el botón de descargar como ZIP.
 #Accedemos al icono de wamp en verde > phpMyAdmin
 #Podemos cambiar el idioma a español haciendo click derecho en el icono del WAMP de la barra de tareas y desplegando el menú de la casilla “language”.
@@ -16,3 +17,11 @@
 ##Guardar y volver a abrir la página de phpMyAdmin.
 #Icono Wamp > MySQL > my.ini
 #Buscar la línea <code>#password = </code> eliminar el "#" y poner la contraseña a continuación del "=".
+#Copiar la copia de VirtualPOL que hemos descargado a la carpeta C:/wamp/www/virtualpol/, o bien desde el ZIP que hemos descargado o bien de la carpeta sincronizada con Github. En cualquier caso lo que hay que copiar es el contenido de la carpeta '''public_html'''.
+#Para que no nos muestre el error de acceso 500 debemos activar los siguientes módulos de Apache, accediendo desde el icono de Wamp > Apache > Apache modules:<br>- rewrite_module<br>- ssl_module<br>- status_module<br>El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno). Cada vez que activas un módulo hay que esperar a que el icono de wamp se vuelva a poner verde.
+
+=Configuración del certificado SSL=
+#Descargar [https://mega.co.nz/#!DYlR0TDb!brUPmze49khtGA-NHogvUVUnbwgsK5ArJim6VyFz4Bs este archivo] y descomprimir los tres archivos que contiene “libeay32.dll”, “openssl.exe” y “ssleay32.dll”.
+#Detener los servicios: Icono Wamp > Stop All Services.
+#Mover y reemplazar esos archivos en la carpeta C://wamp/bin/apache/apache2.X.XX/bin/ (Las X indican la versión).
+#Iniciar los servicios: Icono Wamp > Start All Services.
