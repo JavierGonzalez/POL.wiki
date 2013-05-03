@@ -42,4 +42,16 @@
 #Icono Wamp > Restart All Services. Ahora aparecerá el icono en verde.
 
 =Configuración de archivos SSL=
-#
+#Configurar APACHE: Icono Wamp > Apache > httpd.conf
+#Descomentar las siguientes líneas eliminando el símbolo "#" de delante:<br><code>LoadModule ssl_module modules/mod_ssl.so</code><br><code>Include conf/extra/httpd-ssl.conf</code>
+#Comprobar que al final del archivo se encuentra el siguiente código y si no existe hay que escribirlo:<br><code><IfModule ssl_module></code><br><code>SSLRandomSeed startup builtin</code><br><code>SSLRandomSeed connect builtin</code><br><code></IfModule></code>
+#Configurar PHP: Icono Wamp > PHP > php.ini
+#Descomentar la línea siguiente eliminando el símbolo ";" de delante:<br><code>extension=php_openssl.dll</code>
+#Acceder a la carpeta C:/wamp/bin/apache/apache2.X.XX/conf/extra/ (X según la versión) y editar el archivo http-ssl.conf con un editor de texto.
+#Descomentar quitando la "#" la línea:<br><code>SSLMutex default</code>
+#Buscar la línea <code><VirtualHost _default_:443></code> y modificar el código que viene a continuación de la siguiente manera:<br><code>DocumentRoot "c:/wamp/www/"</code><br><code>ServerName localhost:443</code><br><code>ServerAdmin admin@example.com</code><br><code>ErrorLog "c:/wamp/logs/error.log"</code><br><code>TransferLog "c:/wamp/logs/access.log"</code>
+#Buscar la línea <code>SSLCertificateFile</code> y modificarla así: <br><code>SSLCertificateFile "conf/ssl.crt/server.crt"</code>
+#Buscar la línea <code>SSLCertificateKeyFile</code> y modificarla así: <br><code>SSLCertificateKeyFile "conf/ssl.key/server.key"</code>
+#Buscar el bloque que empieza por la etiqueta <code><Directory</code> y modificar todo el bloque de la siguiente manera:<br><code><Directory "c:/wamp/www/"></code><br><code>SSLOptions +StdEnvVars</code><br><code>Options Indexes FollowSymLinks MultiViews</code><br><code>AllowOverride All</code><br><code>Order allow,deny</code><br><code>allow from all</code><br><code></Directory></code>
+#Buscar la línea <code>CustomLog</code> y modificarla así: <br><code>CustomLog "c:/wamp/logs/ssl_request.log" \</code>
+#Volvemos a la ventana que teníamos abierta del Símbolo de sistema y escribimos el comando <code>httpd -t</code> y pulsamos Enter. Entonces aparecerá el mensaje "Syntax OK" si está todo bien.
