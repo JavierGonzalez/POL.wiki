@@ -55,3 +55,11 @@
 #Buscar el bloque que empieza por la etiqueta <code><Directory</code> y modificar todo el bloque de la siguiente manera:<br><code><Directory "c:/wamp/www/"></code><br><code>SSLOptions +StdEnvVars</code><br><code>Options Indexes FollowSymLinks MultiViews</code><br><code>AllowOverride All</code><br><code>Order allow,deny</code><br><code>allow from all</code><br><code></Directory></code>
 #Buscar la línea <code>CustomLog</code> y modificarla así: <br><code>CustomLog "c:/wamp/logs/ssl_request.log" \</code>
 #Volvemos a la ventana que teníamos abierta del Símbolo de sistema y escribimos el comando <code>httpd -t</code> y pulsamos Enter. Entonces aparecerá el mensaje "Syntax OK" si está todo bien.
+
+=Modificación de archivos del servidor y BBDD=
+#Acceder a Icono Wamp > phpMyAdmin.
+#Pulsar en la pestaña "Bases de Datos".
+#Crear una nueva base de datos. Para ello escribir un nombre debajo de "Crear base de datos" por ejemplo "virtualpol" (no debe tener espacios). Y en Cotejamiento escoger "utf8-spanish_ci". Y pulsar "Crear".
+#Seleccinamos la base de datos "virtualpol" creada pulsando sobre ella en el panel de la izquierda.
+#A continuación pulsamos en la pestaña "Importar" e importamos el archivo "virtualpol.sql" pulsando "Seleccionar archivo". El archivo se encuentra en la carpeta "mysql" que hemos descomprimido del ZIP de Github, o bien que tenemos en la carpeta del proyecto de Github. Después pulsamos en Continuar.
+#Volvemos a importar pero esta vez el archivo "virtualpol_dev_example.sql".
