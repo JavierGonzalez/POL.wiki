@@ -39,6 +39,7 @@
 #En Windows accedemos a la carpeta C:/wamp/bin/apache/apache2.X.XX/conf/ y creamos dos nuevas carpetas con los nombres '''ssl.key''' y '''ssl.crt''' (Cambiar las X por la versión).
 #Copiamos los archivos que se han generado de C:/wamp/bin/apache/apache2.X.XX/bin a las carpetas que acabamos de crear de manera que el archivo server.key quede en la carpeta ssl.key, y el archivo server.crt quede en la carpeta ssl.crt.
 #Volvemos a restaurar los tres archivos originales que habíamos guardado: “libeay32.dll”, “openssl.exe” y “ssleay32.dll”.
+#Icono Wamp > Restart All Services. Ahora aparecerá el icono en verde.
 
 =Configuración de archivos SSL=
 #
