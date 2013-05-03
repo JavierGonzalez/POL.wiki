@@ -63,3 +63,7 @@
 #Seleccinamos la base de datos "virtualpol" creada pulsando sobre ella en el panel de la izquierda.
 #A continuación pulsamos en la pestaña "Importar" e importamos el archivo "virtualpol.sql" pulsando "Seleccionar archivo". El archivo se encuentra en la carpeta "mysql" que hemos descomprimido del ZIP de Github, o bien que tenemos en la carpeta del proyecto de Github. Después pulsamos en Continuar.
 #Volvemos a importar pero esta vez el archivo "virtualpol_dev_example.sql".
+#Vamos a la carpeta del sitio C:/wamp/www/virtualpol/ y renombramos el archivo "config-pwd-sample.php" por "config-pwd.php".
+#Abrimos el archivo "config-pwd.php" con un editor de texto.
+#Buscamos las líneas: <br><code>$mysql_db = '...';</code><br><code>$mysql_user = '...';</code><br><code>$mysql_pass = '...';</code><br>y substituimos los tres puntos por los valores que se requieran:<br><code>$mysql_db = 'virtualpol';</code><br><code>$mysql_user = 'root';</code><br><code>$mysql_pass = 'aquí va la contraseña que atribuimos al usuario root en el archivo my.ini'</code>
+#Iniciamos el site pulsando en Icono Wamp > localhost.
