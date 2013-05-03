@@ -23,5 +23,22 @@
 =Configuración del certificado SSL=
 #Descargar [https://mega.co.nz/#!DYlR0TDb!brUPmze49khtGA-NHogvUVUnbwgsK5ArJim6VyFz4Bs este archivo] y descomprimir los tres archivos que contiene “libeay32.dll”, “openssl.exe” y “ssleay32.dll”.
 #Detener los servicios: Icono Wamp > Stop All Services.
-#Mover y reemplazar esos archivos en la carpeta C://wamp/bin/apache/apache2.X.XX/bin/ (Las X indican la versión).
-#Iniciar los servicios: Icono Wamp > Start All Services.
+#Acceder a la carpeta C://wamp/bin/apache/apache2.X.XX/bin/ (Las X indican la versión).
+#Buscar los tres archivos con el mismo nombre que los que hemos descomprimido y copiarlos a algún lugar seguro, o bien renombrarlos (con un guión delante, o un .old al final). Después necesitaremos recuperarlos.
+#Copiar los tres archivos descomprimidos en la carpeta.
+#Iniciar los servicios: Icono Wamp > Start All Services (Seguramente el icono aparezca en naranja).
+#Ejecutamos el Símbolo de sistema (Windows+R > cmd).
+#Escribimos <code>cd C://wamp/bin/apache/apache2.X.XX/bin</code> y pulsamos Enter (Hay que substituir las X por nuestra versión).
+#Escribimos <code>openssl genrsa -des3 -out server.key 1024</code> y pulsamos Enter.
+#Si aparece un WARNING no pasa nada. Nos preguntará la contraseña dos veces. La escribiremos dos veces. Aunque no aparezca nada escrito, mientras pulsas las teclas se va escribiendo de forma invisible, así que es normal. Habrá aparecido algo como esto:<br><code>WARNING: can't open config file: <br>/usr/local/ssl/openssl.cnf<br>Loading 'screen' into random state - done</code><br><code>Generating RSA private key, 1024 bit long modulus</code><br><code>....++++++</code><br><code>........++++++</code><br><code>unable to write 'random state'</code><br><code>e is 65537 (0x10001)</code><br><code>Enter pass phrase for server.key:</code><br><code>Verifying - Enter pass phrase for server.key:</code><br><code></code>
+#Escribimos <code>copy server.key server.key.org</code> y pulsamos Enter.
+#Escribimos <code>openssl rsa -in server.key.org -out server.key</code> y pulsamos Enter. Nos pedirá la contraseña así que la escribiremos (aunque no aparezcan letras cuando escribimos) y pulsamos Enter.
+#Escribimos <code>openssl req -new -x509 -nodes -sha1 -days 365 -key server.key -out server.crt -config C:\wamp\bin\apache\apache2.X.XX\conf\openssl.cnf</code> y pulsamos Enter. '''IMPORTANTE: Cambiar las X.XX por la versión que tengamos.'''
+#Nos pedirá una serie de datos que escribiremos (los podemos inventar). Si aparece un WARNING no pasa nada.
+#No cerraremos la consola del Símbolo de sistema ya que la utilizaremos más tarde.
+#En Windows accedemos a la carpeta C:/wamp/bin/apache/apache2.X.XX/conf/ y creamos dos nuevas carpetas con los nombres '''ssl.key''' y '''ssl.crt''' (Cambiar las X por la versión).
+#Copiamos los archivos que se han generado de C:/wamp/bin/apache/apache2.X.XX/bin a las carpetas que acabamos de crear de manera que el archivo server.key quede en la carpeta ssl.key, y el archivo server.crt quede en la carpeta ssl.crt.
+#Volvemos a restaurar los tres archivos originales que habíamos guardado: “libeay32.dll”, “openssl.exe” y “ssleay32.dll”.
+
+=Configuración de archivos SSL=
+#
