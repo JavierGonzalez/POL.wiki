@@ -69,3 +69,22 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
 #Buscamos las líneas: <br><code>$mysql_db = '...';</code><br><code>$mysql_user = '...';</code><br><code>$mysql_pass = '...';</code><br>y substituimos los tres puntos por los valores que se requieran:<br><code>$mysql_db = 'virtualpol';</code><br><code>$mysql_user = 'root';</code><br><code>$mysql_pass = 'aquí va la contraseña que atribuimos al usuario root en el archivo my.ini';</code>
 #Abrimos el explorador y accedemos a la dirección [[https://127.0.0.1/virtualpol/]]
 #Si aparece un aviso de que "El certificado de seguridad del sitio no es de confianza." pulsar en "Continuar de todos modos".
+
+=Configuración de los servidores virtuales=
+#Acceder a C:/Windows/System32/drivers/etc/
+#Abrir con un editor de texto el archivo '''hosts'''.
+#Eliminar, si existen, las líneas <code>127.0.0.1 localhost</code>.
+#Añadir:<br><code>#servidores virtuales para VirtualPol en servidor local</code><br><code>127.0.0.1 localhost</code><br><code>127.0.0.1 www.virtualpol2.com</code><br><code>127.0.0.1 15m.virtualpol2.com</code><br><code>127.0.0.1 hispania.virtualpol2.com</code><br><code>127.0.0.1 rssv.virtualpol2.com</code><br>
+#Guardar el archivo. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente reemplazar el original.
+#Abrir con un editor de texto el archivo '''lmhosts.sam'''
+#Añadir al final del archivo:<br><code>127.0.0.1 localhost #PRE</code><br><code>127.0.0.1 www.virtualpol2.com #PRE</code><br><code>127.0.0.1 15m.virtualpol2.com #PRE</code><br><code>127.0.0.1 hispania.virtualpol2.com #PRE</code><br><code>127.0.0.1 rssv.virtualpol2.com #PRE</code>
+#Guardar el archivo. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente reemplazar el original.
+#Accedemos a https://www.virtualpol2.com/virtualpol/ para comprobar que ha funcionado. Esto es equivalente a acceder a https://127.0.0.1/virtualpol/. Los errores de PHP en naranja son normales por el momento.
+
+=Configuración de los hosts virtuales en apache=
+#Activamos el módulo: Icono Wamp > Apache > Apache modules > vhost_alias_module
+#Acceder a C:/wamp/bin/apache/apache2.X.XX/conf/extra/ (Cambiar X por la versión).
+#Editar el archivo httpd-vhost.conf
+#Escribir al final del archivo:<br><code><VirtualHost *:80></code><br><code>	ServerName localhost</code><br><code>	ServerAdmin admin@localhost</code><br><code>	DocumentRoot "c:/wamp/www/"</code><br><code>	<Directory "c:/wamp/www/"></code><br><code>		Options Indexes FollowSymLinks</code><br><code>		AllowOverride All</code><br><code>		Order allow,deny</code><br><code>		Allow from all</code><br><code>	</Directory></code><br><code>	ErrorLog "c:/wamp/logs/localhost_error_log"</code><br><code>	CustomLog "c:/wamp/logs/localhost_access_log" common</code><br><code></VirtualHost></code><br><code><VirtualHost *:80></code><br><code>	ServerName www.virtualpol2.com:80	ServerAdmin admin@virtualpol.com</code><br><code>	DocumentRoot "c:/wamp/www/virtualpol/"</code><br><code>	<Directory "c:/wamp/www/virtualpol/"></code><br><code>		Options Indexes FollowSymLinks</code><br><code>		AllowOverride All</code><br><code>		Order allow,deny</code><br><code>		Allow from all</code><br><code>	</Directory></code><br><code>	<IfModule dir_module></code><br><code>		DirectoryIndex index.php index.php3 index.html index.htm</code><br><code>	</IfModule></code><br><code>	<FilesMatch "^/.ht"></code><br><code>		Order allow,deny</code><br><code>		Deny from all</code><br><code>		Satisfy All</code><br><code>	</FilesMatch></code><br><code>	ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"</code><br><code>	CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common</code><br><code></VirtualHost></code><br><br>NOTA: Los archivos de log, “ErrorLog” y “CustomLog” nos sirven para identificar de manera aislada los errores que se produzcan cada vez que accedemos al servidor. Para acceder a los registros de errores hay que entrar en la ruta “C:/wamp/logs/” y abrir el archivo que queremos ver con un bloc de notas. Dentro del archivo podemos ver los errores e identificarlos.
+#Reiniciamos el servidor: Icono Wamp > Restart All Services
+#Una vez el icono esté en verde de nuevo accedemos a https://www.virtualpol2.com para comprobar que ha funcionado.
