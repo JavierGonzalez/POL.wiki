@@ -56,6 +56,51 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
 #Buscar el bloque que empieza por la etiqueta <code><Directory</code> y modificar todo el bloque de la siguiente manera:<br><code><Directory "c:/wamp/www/"></code><br><code>SSLOptions +StdEnvVars</code><br><code>Options Indexes FollowSymLinks MultiViews</code><br><code>AllowOverride All</code><br><code>Order allow,deny</code><br><code>allow from all</code><br><code></Directory></code>
 #Buscar la línea <code>CustomLog</code> y modificarla así: <br><code>CustomLog "c:/wamp/logs/ssl_request.log" \</code>
 #Volvemos a la ventana que teníamos abierta del Símbolo de sistema y escribimos el comando <code>httpd -t</code> y pulsamos Enter. Entonces aparecerá el mensaje "Syntax OK" si está todo bien.
+#Ahora debemos agregar un servidor virtual con una IP distinta que también actúe en red local, para ello vamos a agregar lo siguiente al archivo.
+
+    ############## Servidor en 127.0.0.2 ###################
+    # Este servidor no entra en conflicto con el localhost #
+    ########################################################
+    
+    <VirtualHost 127.0.0.2:443>
+    
+        #   General setup for the virtual host
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        ServerName www.virtualpol2.com:443
+        ServerAdmin admin@virtualpol2.com
+        ErrorLog "c:/wamp/logs/error_vp2.log"
+        TransferLog "c:/wamp/logs/access_vp2.log"
+    
+        SSLEngine on
+    
+        SSLProtocol all -SSLv2
+    
+        SSLCipherSuite HIGH:MEDIUM:!aNULL:!MD5
+    
+        SSLCertificateFile "conf/ssl.crt/server.crt"
+    
+        SSLCertificateKeyFile "conf/ssl.key/server.key"
+    
+        <FilesMatch "\.(cgi|shtml|phtml|php)$">
+            SSLOptions +StdEnvVars
+        </FilesMatch>
+        <Directory "c:/wamp/www/virtualpol/">
+        SSLOptions +StdEnvVars
+        Options Indexes FollowSymLinks MultiViews
+        AllowOverride All
+        Order allow,deny
+        allow from all
+        </Directory>
+    
+        BrowserMatch "MSIE [2-5]" \
+            nokeepalive ssl-unclean-shutdown \
+            downgrade-1.0 force-response-1.0
+    
+        CustomLog "c:/wamp/logs/ssl_request.log" \
+            "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+    
+    </VirtualHost>
+
 
 =Modificación de archivos del servidor y BBDD=
 #Acceder a Icono Wamp > phpMyAdmin.
@@ -92,6 +137,7 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
     127.0.0.2 rssv.virtualpol2.com #PRE
 
 #Guardar el archivo como '''lmhosts''' en la misma carpeta que el archivo '''hosts'''. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente copiarlo a la carpeta.
+¡¡OJO!! el archivo '''lmhosts.sam''' que está en la carpeta es únicamente orientativo, se debe guardar el nuevo archivo como '''lmhosts''' sin ninguna extensión.
 
 =Configuración de los hosts virtuales en apache=
 #Activamos el módulo: Icono Wamp > Apache > Apache modules > vhost_alias_module
@@ -99,8 +145,7 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
 #Editar el archivo httpd-vhost.conf
 #Escribir al final del archivo:<br>
 
-Poner como solo lectura
-comentar poniendo # delante las lineas<br>
+Comentar las siguientes líneas del archivo poniendo # delante de cada una de las líneas<br>
 
     #<VirtualHost *:80>
     #    ServerAdmin webmaster@dummy-host.example.com
@@ -177,8 +222,8 @@ AÑADIR LO SIGUIENTE:
             Deny from all
             Satisfy All
         </FilesMatch>
-        ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"
-        CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common
+        ErrorLog "c:/wamp/logs/15m-error.log"
+        CustomLog "c:/wamp/logs/15m-access.log" common
     </VirtualHost>
 
     <VirtualHost *:80>
@@ -199,8 +244,8 @@ AÑADIR LO SIGUIENTE:
             Deny from all
             Satisfy All
         </FilesMatch>
-        ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"
-        CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common
+        ErrorLog "c:/wamp/logs/hispania-error.log"
+        CustomLog "c:/wamp/logs/hispania-access.log" common
     </VirtualHost>
 
     <VirtualHost *:80>
@@ -221,8 +266,8 @@ AÑADIR LO SIGUIENTE:
             Deny from all
             Satisfy All
         </FilesMatch>
-        ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"
-        CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common
+        ErrorLog "c:/wamp/logs/rssv-error.log"
+        CustomLog "c:/wamp/logs/rssv-access.log" common
     </VirtualHost>
 
 
@@ -230,3 +275,16 @@ NOTA: Los archivos de log, “ErrorLog” y “CustomLog” nos sirven para iden
 #Reiniciamos el servidor: Icono Wamp > Restart All Services
 #Una vez el icono esté en verde de nuevo accedemos a https://www.virtualpol2.com para comprobar que ha funcionado.
 
+=Ultimando la configuración=
+#Debemos habilitar ciertas características de PHP si no están habilitadas, accedemos desde el icono del WAMP > Configuración de PHP > '''short open tag'''
+#Deshabilitamos de la misma manera la opción '''display errors'''.
+#Habilitamos la extensión gettext de PHP si no está habilitada, para ello, como siempre desde el icono del WAMP > PHP > Extensiones de PHP > '''php_gettext'''.
+#Accedemos desde el navegador a las siguientes urls para comprobar que todo funciona:
+    http://www.virtualpol2.com
+    http://15m.virtualpol2.com
+    http://hispania.virtualpol2.com
+    http://rssv.virtualpol2.com
+    https://www.virtualpol2.com
+    https://15m.virtualpol2.com
+    https://hispania.virtualpol2.com
+    https://rssv.virtualpol2.com
