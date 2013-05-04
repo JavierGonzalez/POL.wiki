@@ -74,12 +74,23 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
 #Acceder a C:/Windows/System32/drivers/etc/
 #Abrir con un editor de texto el archivo '''hosts'''.
 #Eliminar, si existen, las líneas <code>127.0.0.1 localhost</code>.
-#Añadir:<br><code>#servidores virtuales para VirtualPol en servidor local</code><br><code>127.0.0.1 localhost</code><br><code>127.0.0.1 www.virtualpol2.com</code><br><code>127.0.0.1 15m.virtualpol2.com</code><br><code>127.0.0.1 hispania.virtualpol2.com</code><br><code>127.0.0.1 rssv.virtualpol2.com</code><br>
+#Añadir:<br>
+
+    127.0.0.2 www.virtualpol2.com
+    127.0.0.2 15m.virtualpol2.com
+    127.0.0.2 hispania.virtualpol2.com
+    127.0.0.2 rssv.virtualpol2.com
+
 #Guardar el archivo. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente reemplazar el original.
-#Abrir con un editor de texto el archivo '''lmhosts.sam'''
-#Añadir al final del archivo:<br><code>127.0.0.1 localhost #PRE</code><br><code>127.0.0.1 www.virtualpol2.com #PRE</code><br><code>127.0.0.1 15m.virtualpol2.com #PRE</code><br><code>127.0.0.1 hispania.virtualpol2.com #PRE</code><br><code>127.0.0.1 rssv.virtualpol2.com #PRE</code>
-#Guardar el archivo. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente reemplazar el original.
-#Accedemos a https://www.virtualpol2.com/virtualpol/ para comprobar que ha funcionado. Esto es equivalente a acceder a https://127.0.0.1/virtualpol/. Los errores de PHP en naranja son normales por el momento.
+#Abrir el editor de texto y escribir las siguientes líneas:<br>
+
+    127.0.0.1 localhost #PRE
+    127.0.0.2 www.virtualpol2.com #PRE
+    127.0.0.2 15m.virtualpol2.com #PRE
+    127.0.0.2 hispania.virtualpol2.com #PRE
+    127.0.0.2 rssv.virtualpol2.com #PRE
+
+#Guardar el archivo como '''lmhosts''' en la misma carpeta que el archivo '''hosts'''. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente copiarlo a la carpeta.
 
 =Configuración de los hosts virtuales en apache=
 #Activamos el módulo: Icono Wamp > Apache > Apache modules > vhost_alias_module
