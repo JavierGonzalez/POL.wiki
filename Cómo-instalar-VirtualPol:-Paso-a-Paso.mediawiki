@@ -18,7 +18,8 @@
 #Icono Wamp > MySQL > my.ini
 #Buscar la línea <code>#password = </code> eliminar el "#" y poner la contraseña a continuación del "=".
 #Copiar la copia de VirtualPOL que hemos descargado a la carpeta C:/wamp/www/virtualpol/, o bien desde el ZIP que hemos descargado o bien de la carpeta sincronizada con Github. En cualquier caso lo que hay que copiar es el contenido de la carpeta '''public_html'''.
-#Para que no nos muestre el error de acceso 500 debemos activar los siguientes módulos de Apache, accediendo desde el icono de Wamp > Apache > Apache modules:<br>- rewrite_module<br>- ssl_module<br>- status_module<br>El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno). Cada vez que activas un módulo hay que esperar a que el icono de wamp se vuelva a poner verde.
+#Para que no nos muestre el error de acceso 500 debemos activar los siguientes módulos de Apache, accediendo desde el icono de Wamp > Apache > Apache modules:<br>- rewrite_module<br>- ssl_module<br>- status_module<br>- headers_module<br>- expires_module<br>
+El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno). Cada vez que activas un módulo hay que esperar a que el icono de wamp se vuelva a poner verde.
 
 =Configuración del certificado SSL=
 #Descargar [https://mega.co.nz/#!DYlR0TDb!brUPmze49khtGA-NHogvUVUnbwgsK5ArJim6VyFz4Bs este archivo] y descomprimir los tres archivos que contiene “libeay32.dll”, “openssl.exe” y “ssleay32.dll”.
