@@ -88,3 +88,129 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
 #Escribir al final del archivo:<br><code><VirtualHost *:80></code><br><code>	ServerName localhost</code><br><code>	ServerAdmin admin@localhost</code><br><code>	DocumentRoot "c:/wamp/www/"</code><br><code>	<Directory "c:/wamp/www/"></code><br><code>		Options Indexes FollowSymLinks</code><br><code>		AllowOverride All</code><br><code>		Order allow,deny</code><br><code>		Allow from all</code><br><code>	</Directory></code><br><code>	ErrorLog "c:/wamp/logs/localhost_error_log"</code><br><code>	CustomLog "c:/wamp/logs/localhost_access_log" common</code><br><code></VirtualHost></code><br><code><VirtualHost *:80></code><br><code>	ServerName www.virtualpol2.com:80	ServerAdmin admin@virtualpol.com</code><br><code>	DocumentRoot "c:/wamp/www/virtualpol/"</code><br><code>	<Directory "c:/wamp/www/virtualpol/"></code><br><code>		Options Indexes FollowSymLinks</code><br><code>		AllowOverride All</code><br><code>		Order allow,deny</code><br><code>		Allow from all</code><br><code>	</Directory></code><br><code>	<IfModule dir_module></code><br><code>		DirectoryIndex index.php index.php3 index.html index.htm</code><br><code>	</IfModule></code><br><code>	<FilesMatch "^/.ht"></code><br><code>		Order allow,deny</code><br><code>		Deny from all</code><br><code>		Satisfy All</code><br><code>	</FilesMatch></code><br><code>	ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"</code><br><code>	CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common</code><br><code></VirtualHost></code><br><br>NOTA: Los archivos de log, “ErrorLog” y “CustomLog” nos sirven para identificar de manera aislada los errores que se produzcan cada vez que accedemos al servidor. Para acceder a los registros de errores hay que entrar en la ruta “C:/wamp/logs/” y abrir el archivo que queremos ver con un bloc de notas. Dentro del archivo podemos ver los errores e identificarlos.
 #Reiniciamos el servidor: Icono Wamp > Restart All Services
 #Una vez el icono esté en verde de nuevo accedemos a https://www.virtualpol2.com para comprobar que ha funcionado.
+
+
+Poner como solo lectura
+comentar poniendo # delante las lineas
+<VirtualHost *:80>
+    ServerAdmin webmaster@dummy-host.example.com
+    DocumentRoot "c:/apache2/docs/dummy-host.example.com"
+    ServerName dummy-host.example.com
+    ServerAlias www.dummy-host.example.com
+    ErrorLog "logs/dummy-host.example.com-error.log"
+    CustomLog "logs/dummy-host.example.com-access.log" common
+</VirtualHost>
+
+<VirtualHost *:80>
+    ServerAdmin webmaster@dummy-host2.example.com
+    DocumentRoot "c:/apache2/docs/dummy-host2.example.com"
+    ServerName dummy-host2.example.com
+    ErrorLog "logs/dummy-host2.example.com-error.log"
+    CustomLog "logs/dummy-host2.example.com-access.log" common
+</VirtualHost>
+
+AÑADIR LO SIGUIENTE:
+
+
+<VirtualHost *:80>
+	ServerName localhost
+	ServerAdmin admin@localhost
+	DocumentRoot "c:/wamp/www/"
+	<Directory "c:/wamp/www/">
+		Options Indexes FollowSymLinks
+		AllowOverride All
+		Order allow,deny
+		Allow from all
+	</Directory>
+	ErrorLog "c:/wamp/logs/localhost_error_log"
+	CustomLog "c:/wamp/logs/localhost_access_log" common
+</VirtualHost>
+
+<VirtualHost *:80>
+	ServerName www.virtualpol2.com:80
+	ServerAdmin admin@virtualpol.com
+	DocumentRoot "c:/wamp/www/virtualpol/"
+	<Directory "c:/wamp/www/virtualpol/">
+		Options Indexes FollowSymLinks
+		AllowOverride All
+		Order allow,deny
+		Allow from all
+	</Directory>
+	<IfModule dir_module>
+		DirectoryIndex index.php index.php3 index.html index.htm
+	</IfModule>
+	<FilesMatch "^/.ht">
+		Order allow,deny
+		Deny from all
+		Satisfy All
+	</FilesMatch>
+	ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"
+	CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common
+</VirtualHost>
+
+<VirtualHost *:80>
+	ServerName 15m.virtualpol2.com:80
+	ServerAdmin admin@virtualpol.com
+	DocumentRoot "c:/wamp/www/virtualpol/"
+	<Directory "c:/wamp/www/virtualpol/">
+		Options Indexes FollowSymLinks
+		AllowOverride All
+		Order allow,deny
+		Allow from all
+	</Directory>
+	<IfModule dir_module>
+		DirectoryIndex index.php index.php3 index.html index.htm
+	</IfModule>
+	<FilesMatch "^/.ht">
+		Order allow,deny
+		Deny from all
+		Satisfy All
+	</FilesMatch>
+	ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"
+	CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common
+</VirtualHost>
+
+<VirtualHost *:80>
+	ServerName hispania.virtualpol2.com:80
+	ServerAdmin admin@virtualpol.com
+	DocumentRoot "c:/wamp/www/virtualpol/"
+	<Directory "c:/wamp/www/virtualpol/">
+		Options Indexes FollowSymLinks
+		AllowOverride All
+		Order allow,deny
+		Allow from all
+	</Directory>
+	<IfModule dir_module>
+		DirectoryIndex index.php index.php3 index.html index.htm
+	</IfModule>
+	<FilesMatch "^/.ht">
+		Order allow,deny
+		Deny from all
+		Satisfy All
+	</FilesMatch>
+	ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"
+	CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common
+</VirtualHost>
+
+<VirtualHost *:80>
+	ServerName rssv.virtualpol2.com:80
+	ServerAdmin admin@virtualpol.com
+	DocumentRoot "c:/wamp/www/virtualpol/"
+	<Directory "c:/wamp/www/virtualpol/">
+		Options Indexes FollowSymLinks
+		AllowOverride All
+		Order allow,deny
+		Allow from all
+	</Directory>
+	<IfModule dir_module>
+		DirectoryIndex index.php index.php3 index.html index.htm
+	</IfModule>
+	<FilesMatch "^/.ht">
+		Order allow,deny
+		Deny from all
+		Satisfy All
+	</FilesMatch>
+	ErrorLog "c:/wamp/logs/VirtualPolLocal-error.log"
+	CustomLog "c:/wamp/logs/VirtualPolLocal-access.log" common
+</VirtualHost>
+
