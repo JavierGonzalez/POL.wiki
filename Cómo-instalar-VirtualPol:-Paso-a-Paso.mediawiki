@@ -121,20 +121,38 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
 3.- Eliminar, si existen, las líneas <code>127.0.0.1 localhost</code>.<br>
 4.- Añadir:<br>
 
+    #servidores virtuales de Apache
     127.0.0.1 localhost
     127.0.0.2 www.virtualpol2.com
     127.0.0.2 15m.virtualpol2.com
+    127.0.0.2 fcsm.virtualpol2.com
+    127.0.0.2 pol.virtualpol2.com
+    127.0.0.2 25s.virtualpol2.com
+    127.0.0.2 pdi.virtualpol2.com
+    127.0.0.2 mic.virtualpol2.com
+    127.0.0.2 plebiscito.virtualpol2.com
+    127.0.0.2 etsiit.virutalpol2.com
+    127.0.0.2 occupy.virtualpol2.com
+    127.0.0.2 pcp.virutalpol2.com
     127.0.0.2 hispania.virtualpol2.com
-    127.0.0.2 rssv.virtualpol2.com
 
 5.- Guardar el archivo. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente reemplazar el original.<br>
 6.- Abrir el editor de texto y escribir las siguientes líneas:<br>
 
+    #servidores virtuales de Apache
     127.0.0.1 localhost #PRE
     127.0.0.2 www.virtualpol2.com #PRE
     127.0.0.2 15m.virtualpol2.com #PRE
+    127.0.0.2 fcsm.virtualpol2.com #PRE
+    127.0.0.2 pol.virtualpol2.com #PRE
+    127.0.0.2 25s.virtualpol2.com #PRE
+    127.0.0.2 pdi.virtualpol2.com #PRE
+    127.0.0.2 mic.virtualpol2.com #PRE
+    127.0.0.2 plebiscito.virtualpol2.com #PRE
+    127.0.0.2 etsiit.virutalpol2.com #PRE
+    127.0.0.2 occupy.virtualpol2.com #PRE
+    127.0.0.2 pcp.virutalpol2.com #PRE
     127.0.0.2 hispania.virtualpol2.com #PRE
-    127.0.0.2 rssv.virtualpol2.com #PRE
 
 7.- Guardar el archivo como '''lmhosts''' en la misma carpeta que el archivo '''hosts'''. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente copiarlo a la carpeta.<br>
 ¡¡OJO!! el archivo '''lmhosts.sam''' que está en la carpeta es únicamente orientativo, se debe guardar el nuevo archivo como '''lmhosts''' sin ninguna extensión.
@@ -170,7 +188,7 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
         ServerName localhost
         ServerAdmin admin@localhost
         DocumentRoot "c:/wamp/www/"
-        <Directory "c:/wamp/www/">
+        <Directory "c:/wamp/www">
             Options Indexes FollowSymLinks
             AllowOverride All
             Order allow,deny
@@ -222,6 +240,204 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
         </FilesMatch>
         ErrorLog "c:/wamp/logs/15m-error.log"
         CustomLog "c:/wamp/logs/15m-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName fcsm.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/fcsm-error.log"
+        CustomLog "c:/wamp/logs/fcsm-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName pol.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/pol-error.log"
+        CustomLog "c:/wamp/logs/pol-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName 25s.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/25s-error.log"
+        CustomLog "c:/wamp/logs/25s-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName pdi.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/pdi-error.log"
+        CustomLog "c:/wamp/logs/pdi-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName mic.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/mic-error.log"
+        CustomLog "c:/wamp/logs/mic-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName plebiscito.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/plebiscito-error.log"
+        CustomLog "c:/wamp/logs/plebiscito-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName etsiit.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/etsiit-error.log"
+        CustomLog "c:/wamp/logs/etsiit-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName occupy.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/occupy-error.log"
+        CustomLog "c:/wamp/logs/occupy-access.log" common
+    </VirtualHost>
+
+    <VirtualHost *:80>
+        ServerName pcp.virtualpol2.com:80
+        ServerAdmin admin@virtualpol.com
+        DocumentRoot "c:/wamp/www/virtualpol/"
+        <Directory "c:/wamp/www/virtualpol/">
+            Options Indexes FollowSymLinks
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+        <IfModule dir_module>
+            DirectoryIndex index.php index.php3 index.html index.htm
+        </IfModule>
+        <FilesMatch "^/.ht">
+            Order allow,deny
+            Deny from all
+            Satisfy All
+        </FilesMatch>
+        ErrorLog "c:/wamp/logs/pcp-error.log"
+        CustomLog "c:/wamp/logs/pcp-access.log" common
     </VirtualHost>
 
     <VirtualHost *:80>
@@ -285,9 +501,25 @@ con esto hacemos que ubique el dominio en red local en lugar de acceder al servi
 5.- Accedemos desde el navegador a las siguientes urls para comprobar que todo funciona:
     http://www.virtualpol2.com
     http://15m.virtualpol2.com
+    http://fcsm.virtualpol2.com
+    http://pol.virtualpol2.com
+    http://25s.virtualpol2.com
+    http://pdi.virtualpol2.com
+    http://mic.virtualpol2.com
+    http://plebiscito.virtualpol2.com
+    http://etsiit.virutalpol2.com
+    http://occupy.virtualpol2.com
+    http://pcp.virutalpol2.com
     http://hispania.virtualpol2.com
-    http://rssv.virtualpol2.com
     https://www.virtualpol2.com
     https://15m.virtualpol2.com
+    https://fcsm.virtualpol2.com
+    https://pol.virtualpol2.com
+    https://25s.virtualpol2.com
+    https://pdi.virtualpol2.com
+    https://mic.virtualpol2.com
+    https://plebiscito.virtualpol2.com
+    https://etsiit.virutalpol2.com
+    https://occupy.virtualpol2.com
+    https://pcp.virutalpol2.com
     https://hispania.virtualpol2.com
-    https://rssv.virtualpol2.com
