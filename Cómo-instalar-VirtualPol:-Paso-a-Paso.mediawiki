@@ -521,5 +521,5 @@ con esto hacemos que ubique el dominio en red local en lugar de acceder al servi
     https://plebiscito.virtualpol2.com
     https://etsiit.virtualpol2.com
     https://occupy.virtualpol2.com
-    https://pcp.virutalpol2.com
+    https://pcp.virtualpol2.com
     https://hispania.virtualpol2.com
