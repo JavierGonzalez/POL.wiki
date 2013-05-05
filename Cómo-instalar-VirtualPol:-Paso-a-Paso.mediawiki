@@ -131,9 +131,9 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
     127.0.0.2 pdi.virtualpol2.com
     127.0.0.2 mic.virtualpol2.com
     127.0.0.2 plebiscito.virtualpol2.com
-    127.0.0.2 etsiit.virutalpol2.com
+    127.0.0.2 etsiit.virtualpol2.com
     127.0.0.2 occupy.virtualpol2.com
-    127.0.0.2 pcp.virutalpol2.com
+    127.0.0.2 pcp.virtualpol2.com
     127.0.0.2 hispania.virtualpol2.com
 
 5.- Guardar el archivo. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente reemplazar el original.<br>
@@ -149,9 +149,9 @@ El resto de módulos hay que dejarlos tal y como están (sin desactivar ninguno)
     127.0.0.2 pdi.virtualpol2.com #PRE
     127.0.0.2 mic.virtualpol2.com #PRE
     127.0.0.2 plebiscito.virtualpol2.com #PRE
-    127.0.0.2 etsiit.virutalpol2.com #PRE
+    127.0.0.2 etsiit.virtualpol2.com #PRE
     127.0.0.2 occupy.virtualpol2.com #PRE
-    127.0.0.2 pcp.virutalpol2.com #PRE
+    127.0.0.2 pcp.virtualpol2.com #PRE
     127.0.0.2 hispania.virtualpol2.com #PRE
 
 7.- Guardar el archivo como '''lmhosts''' en la misma carpeta que el archivo '''hosts'''. Si no lo permite, guardarlo en otro lugar como en el escritorio y posteriormente copiarlo a la carpeta.<br>
@@ -507,9 +507,9 @@ con esto hacemos que ubique el dominio en red local en lugar de acceder al servi
     http://pdi.virtualpol2.com
     http://mic.virtualpol2.com
     http://plebiscito.virtualpol2.com
-    http://etsiit.virutalpol2.com
+    http://etsiit.virtualpol2.com
     http://occupy.virtualpol2.com
-    http://pcp.virutalpol2.com
+    http://pcp.virtualpol2.com
     http://hispania.virtualpol2.com
     https://www.virtualpol2.com
     https://15m.virtualpol2.com
@@ -519,7 +519,7 @@ con esto hacemos que ubique el dominio en red local en lugar de acceder al servi
     https://pdi.virtualpol2.com
     https://mic.virtualpol2.com
     https://plebiscito.virtualpol2.com
-    https://etsiit.virutalpol2.com
+    https://etsiit.virtualpol2.com
     https://occupy.virtualpol2.com
     https://pcp.virutalpol2.com
     https://hispania.virtualpol2.com
